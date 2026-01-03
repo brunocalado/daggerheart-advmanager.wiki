@@ -51,7 +51,7 @@ Base difficulty is determined by the gap between your BP Limit and your Current 
 The script adjusts the estimated difficulty level based on tactical factors:
 
 * **+1 Difficulty Level:** If enemies possess both *(Momentum OR Terrifying)* **AND** *Relentless*.
-* **+1 Difficulty Level:** If enemies can *Summon* reinforcements or place allies in the *Spotlight*.
+* **+1 Difficulty Level:** If enemies can *Summon* reinforcements **AND** place allies in the *Spotlight*.
 * **-1 Difficulty Level:** If the GM Fear usage plan is low (0-1 Fear).
 * **+1 Difficulty Level:** If the GM Fear usage plan is high (4-8 or 6-12 Fear).
 
