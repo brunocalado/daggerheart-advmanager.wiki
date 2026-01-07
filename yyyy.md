@@ -1,73 +1,153 @@
-# Daggerheart Adversary Manager
+# 💀 Adversary Manager 💀
+**for Daggerheart**
 
-A Foundry VTT module designed to manage, scale, and customize adversaries for the Daggerheart system. It provides tools for real-time stat previewing, batch updates, and feature management based on tier benchmarks.
+<p align="center"><img width="500" src="assets/images/logo.webp"></p>
 
-## Core Features
+The ultimate GM companion for **Daggerheart** in Foundry VTT. Scale adversaries instantly, build balanced encounters.
 
-### Live Adversary Manager
-The Live Manager interface allows for real-time previewing and modification of adversary statistics before applying them to a token or actor.
+<video src="[https://github.com/user-attachments/assets/a875027b-eb4a-4637-a4f5-7c61064da22d](https://github.com/user-attachments/assets/a875027b-eb4a-4637-a4f5-7c61064da22d)" 
+       controls 
+       width="720"
+       autoplay 
+       loop 
+       muted></video>
 
-* **Tier Scaling:** Automatically calculates stats (HP, Stress, Difficulty, Attack Modifiers, Damage Thresholds) for Tiers 1 through 4 based on adversary type (e.g., Bruiser, Skulk, Leader).
-* **Damage Calculation:** Scales damage formulas and dice based on target tiers. Supports standard attacks and halved damage calculations.
-* **Adversary Types:** Supports specific scaling logic for various types including Standard, Minion, Horde, Solo, and others.
-* **Experience Management:** Automatically suggests and scales experiences based on the adversary type and tier.
-* **Feature Suggestions:** Suggests relevant features from compendiums when scaling up tiers.
+## 🌟 Overview & Features
 
-### Feature Management
+### 🛠️ Adversary Scaling & Management
 
-#### Feature Flag Updater
-A drag-and-drop utility to manually configure feature flags for the scaling system.
-* **Usage:** Drag an item from the sidebar or world into the drop zone.
-* **Configuration:** Sets the Target Tier, Adversary Type (e.g., Bruiser, Support), and Custom Tags (e.g., Homebrew).
-* **Flags:** Updates the `importedFrom` flag structure on the item to ensure correct sorting and scaling during automated updates.
+<p align="center"><img width="1400" src="docs/view-livemanager.webp"></p>
 
-#### Minion and Horde Logic
-The system implements specific handling for "Minion (X)" and "Horde (X)" features:
-* **Minions:** Automatically updates the numerical value in the name and description based on the Tier benchmark.
-* **Hordes:** Updates damage values and description placeholders dynamically.
-* **Template Fallback:** Utilizes a custom compendium structure to locate clean templates for these features if the original item is modified.
+* **📈 Instant Tier Scaling:** Effortlessly scale any Adversary from Tier 1 to 4 using official benchmarks.
+* **👀 Live Preview Dashboard:** Compare "Current" stats vs. "Target Tier" stats side-by-side before applying any changes.
+* **🎲 Smart Math & Probabilities:**
+    * Automatically recalculates HP, Stress, Difficulty, and Damage Thresholds.
+    * Scales Attack modifiers and Damage formulas.
+* **✨ Feature Automation:**
+    * Auto-updates Experience values based on Tier difference.
+    * Suggests appropriate **Features** (e.g., *Relentless*, *Momentum*) for the target Tier.
+* **🔧 Manual Overrides:** Full control to manually tweak any specific stat (HP, Damage, etc) directly in the preview window.
+* **📦 Batch & Compendium Support:**
+    * Update multiple selected tokens on the canvas simultaneously.
+    * Import and auto-scale adversaries directly from Compendiums into your world.
 
-### Batch Updates
-Allows the GM to select multiple tokens and apply a target Tier to all of them simultaneously. The system processes each actor individually according to its type and current stats.
+### 🏷️ Feature Management
 
-## API Reference
+* **Feature Flag Updater:** A drag-and-drop utility to manually configure scaling metadata (Tier, Adversary Type, Custom Tags) for feature items in your world.
+* **Minion & Horde Automation:**
+    * **Minions:** Automatically updates "Minion (X)" numerical values in names and descriptions based on Tier benchmarks.
+    * **Hordes:** Dynamically scales "Horde (X)" damage values.
+    * **Template Fallback:** Uses a template system to ensure clean feature data is applied even if the source item is modified.
 
-The module exposes the `AM` (Adversary Manager) object globally for macro usage and integration.
+### ⚔️ Encounter Builder
 
-### `AM.Manage()`
-Scans selected tokens. If tokens are selected, opens the Manager for those actors. If a single token is selected, opens the Live Manager for that specific actor.
+<p align="center"><img width="1400" src="docs/view-encounterbuilder.webp"></p>
 
-### `AM.LiveManager()`
-Directly opens the Live Manager interface window.
+* **🔎 Search & Library:** Robust search across World actors and System Compendiums with filters for Tier and Type.
+* **🧮 Smart Budgeting:** Automatic **Battle Point (BP)** calculation based on Party Size and Tier. Tracks current cost vs budget limit.
+* **🧠 Synergy & Role Detection:** Automatically detects tactical roles like **Summoner**, **Spotlighter**, **Momentum**, and **Relentless**, adjusting the difficulty estimate based on enemy combinations.
+* **💀 Difficulty Estimator:** Real-time difficulty assessment (Balanced, Challenging, Deadly, Out of Tier) with visual indicators.
+* **🔥 Custom Modifiers:** Apply **Damage Boosts** to specific units or toggle manual difficulty modifiers (Easier/Harder) to fine-tune the challenge.
+* **⚡ Quick Deployment:** Build your encounter list and **place tokens directly on the scene** (hidden by default) or organize them into folders.
 
-### `AM.UpdateFeatures()`
-Opens the Feature Flag Updater tool. This interface accepts item drops to tag them with metadata (Tier, Type, Custom Tag) required for the module's automation features.
+### 📊 Compendium Statistics
 
-### `AM.ImportFeatures(compendiumId, rootFolderName, customTag)`
-Imports features from a specified compendium into the world's Item directory, organizing them into folders by Adversary Type and Feature Type (Action/Reaction/Passive).
+<p align="center"><img width="1400" src="docs/view-compendiumstats.webp"></p>
 
-* **compendiumId** (String): The key of the source compendium (e.g., `"daggerheart.adversaries"`).
-* **rootFolderName** (String): The name of the folder to create in the Items directory.
-* **customTag** (String): A tag to apply to the imported items (e.g., `"Core"`).
+* **🔍 Stats Explorer:** Browse comprehensive statistics for every adversary type across all 4 Tiers.
+* **📋 Data Tables:** View calculated ranges for Difficulty, HP, Stress, Thresholds, Attack Modifiers, and Damage Rolls.
+* **🧩 Feature Browser:** See a list of all features found in the compendium for each Tier.
+* **🖐️ Drag & Drop:** Click to view feature details or **drag them directly onto an actor sheet**.
 
-### `AM.EncounterBuilder()`
-Opens the Encounter Builder interface for constructing groups of adversaries.
+### 🎲 Dice Probability Calculator
 
-### `AM.CompendiumStats()`
-Opens a statistical analysis tool for the adversary compendiums.
+<p align="center"><img width="400" src="docs/view-diceprob.webp"></p>
 
-### `AM.DiceProbability()`
-Opens the Dice Probability calculator.
+* **Live Analysis:** Instantly calculate success, failure, and critical hit chances for Duality Dice rolls.
+* **Flexible Options:** Supports Advantage, Disadvantage, and flat numerical modifiers.
+* **Chat Integration:** Send detailed probability result cards to the chat log.
 
-## Configuration
+## ⚙️ Usage
 
-The module settings allow for customization of automation behaviors:
-* **Auto-Update Experiences:** Toggles the automatic scaling of experience values.
-* **Auto-Add Features:** Toggles the suggestion of new features upon Tier increase.
-* **Compendium Sources:** Defines which compendiums are queried for adversaries and features.
-* **Import Folders:** Specifies default folder names for imports.
+Access all functions (Adversary Manager, Encounter Builder, Compendium Stats, and Dice Probability) by clicking the buttons in the Daggerheart System Menu or Actor Directory.
 
-## Technical Details
-* **API Version:** V13
-* **Framework:** ApplicationV2
-* **Dependencies:** Requires the Daggerheart system for Foundry VTT.
+<p align="center"><img width="600" src="docs/system-button.webp"></p>
+
+You can also use macros to access the API:
+
+```js
+// Adversary Manager (Live or Batch based on selection)
+AM.Manage();
+```
+
+```js
+// Feature Flag Updater (Drag & Drop Tool)
+AM.UpdateFeatures();
+```
+
+```js
+// Encounter Builder
+AM.EncounterBuilder();
+```
+
+```js
+// Compendium Stats
+AM.CompendiumStats();
+```
+
+```js
+// Dice Probability
+AM.DiceProbability();
+```
+
+## ⚙️ Instructions
+Learn more at [WIKI](https://github.com/brunocalado/daggerheart-advmanager/wiki).
+
+## 🚀 Installation
+
+Install via the Foundry VTT Module browser or use this manifest link:
+
+```js
+[https://raw.githubusercontent.com/brunocalado/daggerheart-advmanager/main/module.json](https://raw.githubusercontent.com/brunocalado/daggerheart-advmanager/main/module.json)
+```
+
+## 📜 Changelog
+
+You can read the full history of changes in the [CHANGELOG](CHANGELOG.md).
+
+## ⚖️ Credits and License
+
+* **Code License:** MIT License.
+* **Assets:** AI Audio and images provided are [CC0 1.0 Universal Public Domain](https://creativecommons.org/publicdomain/zero/1.0/).
+
+**Disclaimer:** This module is an independent creation and is not affiliated with Darrington Press.
+
+## 🧰 My Daggerheart Modules
+
+### 🛒 [daggerheart-store](https://github.com/brunocalado/daggerheart-store)
+
+> A dynamic, interactive, and fully configurable store for the Daggerheart system in Foundry VTT.
+
+### 💀 [daggerheart-advmanager](https://github.com/brunocalado/daggerheart-advmanager)
+
+> The best way to scale and manage your adversaries.
+
+### 📦 [daggerheart-extra-content](https://github.com/brunocalado/daggerheart-extra-content)
+
+> Resources for Daggerheart
+
+### 📏 [daggerheart-distances](https://github.com/brunocalado/daggerheart-distances)
+
+> Visualizes Daggerheart combat ranges with customizable rings and hover distance calculations.
+
+### 😱 [daggerheart-fear-tracker](https://github.com/brunocalado/daggerheart-fear-tracker)
+
+> Adds an animated slider bar with configurable fear tokens to the UI.
+
+### 💀 [daggerheart-death-moves](https://github.com/brunocalado/daggerheart-death-moves)
+
+> Enhances the Death Move moment with immersive audio and visual effects.
+
+### 🤖 [daggerheart-fear-macros](https://github.com/brunocalado/daggerheart-fear-macros)
+
+> Automatically executes macros when the Daggerheart Fear resource is changed.
