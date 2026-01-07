@@ -43,8 +43,8 @@ The ultimate GM companion for **Daggerheart** in Foundry VTT. Scale adversaries 
 
 * **🔎 Search & Library:** Robust search across World actors and System Compendiums with filters for Tier and Type.
 * **🧮 Smart Budgeting:** Automatic **Battle Point (BP)** calculation based on Party Size and Tier. Tracks current cost vs budget limit.
-* **🧠 Synergy & Role Detection:** Automatically detects tactical roles like **Summoner**, **Spotlighter**, **Momentum/**, and **Relentless**, adjusting the difficulty estimate based on enemy combinations.
-* **💀 Difficulty Estimator:** Real-time difficulty assessment (Balanced, Challenging, Deadly, Out of Tier) with visual indicators.
+* **🧠 Synergy & Role Detection:** Automatically detects tactical roles like **Summoner**, **Spotlighter**, **Momentum/Terrifying**, and **Relentless**, adjusting the difficulty estimate based on enemy combinations.
+* **💀 Difficulty Estimator:** Real-time difficulty assessment (Balanced, Challenging, Deadly, Out of Tier).
 * **🔥 Custom Modifiers:** Apply **Damage Boosts** to specific units or toggle manual difficulty modifiers (Easier/Harder) to fine-tune the challenge.
 * **⚡ Quick Deployment:** Build your encounter list and **place tokens directly on the scene** (hidden by default) or organize them into folders.
 
@@ -56,6 +56,7 @@ The ultimate GM companion for **Daggerheart** in Foundry VTT. Scale adversaries 
 * **📋 Data Tables:** View calculated ranges for Difficulty, HP, Stress, Thresholds, Attack Modifiers, and Damage Rolls.
 * **🧩 Feature Browser:** See a list of all features found in the compendium for each Tier.
 * **🖐️ Drag & Drop:** Click to view feature details or **drag them directly onto an actor sheet**.
+* **📦 Add your Compendium:** You can add more compendiuns.
 
 ### 🎲 Dice Probability Calculator
 
@@ -79,11 +80,6 @@ AM.Manage();
 ```
 
 ```js
-// Feature Flag Updater (Drag & Drop Tool)
-AM.UpdateFeatures();
-```
-
-```js
 // Encounter Builder
 AM.EncounterBuilder();
 ```
@@ -97,6 +93,8 @@ AM.CompendiumStats();
 // Dice Probability
 AM.DiceProbability();
 ```
+
+You can learn how to use **Import Features** and **Update Feature** functions with [WIKI](https://github.com/brunocalado/daggerheart-advmanager/wiki).
 
 ## ⚙️ Instructions
 Learn more at [WIKI](https://github.com/brunocalado/daggerheart-advmanager/wiki).
