@@ -18,7 +18,7 @@ The ultimate GM companion for **Daggerheart** in Foundry VTT. Scale adversaries 
 
 <p align="center"><img width="1400" src="docs/view-livemanager.webp"></p>
 
-* **📈 Instant Tier Scaling:** Effortlessly scale any Adversary from Tier 1 to 4 using official benchmarks.
+* **📈 Instant Tier Scaling:** Effortlessly scale any Adversary from Tier 1 to 4 using benchmarks.
 * **👀 Live Preview Dashboard:** Compare "Current" stats vs. "Target Tier" stats side-by-side before applying any changes.
 * **🎲 Smart Math & Probabilities:**
     * Automatically recalculates HP, Stress, Difficulty, and Damage Thresholds.
@@ -33,11 +33,9 @@ The ultimate GM companion for **Daggerheart** in Foundry VTT. Scale adversaries 
 
 ### 🏷️ Feature Management
 
-* **Feature Flag Updater:** A drag-and-drop utility to manually configure scaling metadata (Tier, Adversary Type, Custom Tags) for feature items in your world.
-* **Minion & Horde Automation:**
-    * **Minions:** Automatically updates "Minion (X)" numerical values in names and descriptions based on Tier benchmarks.
-    * **Hordes:** Dynamically scales "Horde (X)" damage values.
-    * **Template Fallback:** Uses a template system to ensure clean feature data is applied even if the source item is modified.
+* **Add your Homebrew:** You can add your homebrew features to the manager.
+* **Feature Flag Updater:** A drag-and-drop utility to manually configure scaling metadata (Tier, Adversary Type, Custom Tag) for feature items in your world.
+* **Import all Features:** You can import all features directly from adversaries in a compendium.
 
 ### ⚔️ Encounter Builder
 
@@ -45,7 +43,7 @@ The ultimate GM companion for **Daggerheart** in Foundry VTT. Scale adversaries 
 
 * **🔎 Search & Library:** Robust search across World actors and System Compendiums with filters for Tier and Type.
 * **🧮 Smart Budgeting:** Automatic **Battle Point (BP)** calculation based on Party Size and Tier. Tracks current cost vs budget limit.
-* **🧠 Synergy & Role Detection:** Automatically detects tactical roles like **Summoner**, **Spotlighter**, **Momentum**, and **Relentless**, adjusting the difficulty estimate based on enemy combinations.
+* **🧠 Synergy & Role Detection:** Automatically detects tactical roles like **Summoner**, **Spotlighter**, **Momentum/**, and **Relentless**, adjusting the difficulty estimate based on enemy combinations.
 * **💀 Difficulty Estimator:** Real-time difficulty assessment (Balanced, Challenging, Deadly, Out of Tier) with visual indicators.
 * **🔥 Custom Modifiers:** Apply **Damage Boosts** to specific units or toggle manual difficulty modifiers (Easier/Harder) to fine-tune the challenge.
 * **⚡ Quick Deployment:** Build your encounter list and **place tokens directly on the scene** (hidden by default) or organize them into folders.
