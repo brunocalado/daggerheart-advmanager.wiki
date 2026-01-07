@@ -16,3 +16,5 @@ Follow these steps to integrate your custom features:
    <p align="center"><img width="500" src="https://github.com/brunocalado/daggerheart-advmanager/blob/main/docs/wiki-compendiumsources.webp?raw=true"></p>
 
 8. **Confirmation:** You should now be able to see your features listed in the manager.
+
+   <p align="center"><img width="900" src="https://github.com/brunocalado/daggerheart-advmanager/blob/main/docs/wiki-homebrewfeature.webp?raw=true"></p>
